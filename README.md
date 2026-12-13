@@ -22,11 +22,12 @@ The firmware uses the prebuilt `v1-zram-xImage` from the `build-inputs`
 release of [Starnished66/compas-firmware](https://github.com/Starnished66/compas-firmware),
 pinned by `v1/kernel.json`. It is the stock V1 kernel's version (`4.4.94+`,
 so every vendor module loads unchanged) rebuilt from Ingenic's SDK with the
-kit's patches, with compressed RAM swap added and the stock device tree kept
-byte for byte. The packer in `morpthis-player` (`morpthis-packer/`) checks the
-hash, the size bound, the uImage CRCs and the device tree against the stock
-kernel of the image it repacks before it replaces anything, and installs the
-zram hook (`S31morpthis_zram`) with it.
+kit's patches and compas-kernel's USB DAC feedback patch, with compressed RAM
+swap added and the stock device tree kept byte for byte. The packer in
+`morpthis-player` (`morpthis-packer/`) checks the hash, the size bound, the
+uImage CRCs and the device tree against the stock kernel of the image it
+repacks before it replaces anything, and installs the zram hook
+(`S31morpthis_zram`) with it.
 
 As its pin says, the kernel was statically checked rather than validated on
 hardware before it was published; Morpthis ships it on that basis.
